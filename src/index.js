@@ -48,7 +48,18 @@ app.get("/api/get/:ip?", async (c) => {
     return c.json({ error: data.message ?? "Invalid IP" }, 400)
   }
 
-  return c.json(data)
+  return c.json({
+      ip: ip ?? data.ip,
+      country: data.country_code ?? null,
+      city: data.city ?? null,
+      continent: data.continent ?? null,
+      region: data.region ?? null,
+      regionCode: data.region_code ?? null,
+      timezone: data.timezone.id ?? null,
+      longitude: data.longitude ?? null,
+      latitude: data.latitude ?? null,
+      postalCode: data.postal ?? null,
+  })
 })
 
 export default app
