@@ -9,7 +9,7 @@
 
 API ดึงข้อมูลตำแหน่งและเครือข่ายของ IP Address ทำงานบน **Cloudflare Workers** ด้วย **Hono**
 
-- **Live Demo:** `https://ippin.<your-subdomain>.workers.dev/api/get`
+- **Live Demo:** (https://ippin.xdbcv58.workers.dev/api/get)
 
 ## Features
 
