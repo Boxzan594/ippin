@@ -13,21 +13,42 @@ app.use("*", async (c, next) => {
 })
 
 // Get IP json
-app.get("/api/get", (c) => {
+app.get("/api/get/:ip?", async (c) => {
+  const ip = c.req.param("ip")?.trim()
   const cf = c.req.raw.cf ?? {}
-  c.header("Cache-Control", "no-store")
-  return c.json({
-    ip: c.req.header("cf-connecting-ip") ?? null,
-    country: cf.country ?? null,
-    city: cf.city ?? null,
-    continent: cf.continent ?? null,
-    region: cf.region ?? null,
-    regionCode: cf.regionCode ?? null,
-    timezone: cf.timezone ?? null,
-    longitude: cf.longitude ?? null,
-    latitude: cf.latitude ?? null,
-    postalCode: cf.postalCode ?? null,
-  })
+
+  if (!ip) {
+    c.header("Cache-Control", "no-store")
+    return c.json({
+      ip: c.req.header("cf-connecting-ip") ?? null,
+      country: cf.country ?? null,
+      city: cf.city ?? null,
+      continent: cf.continent ?? null,
+      region: cf.region ?? null,
+      regionCode: cf.regionCode ?? null,
+      timezone: cf.timezone ?? null,
+      longitude: cf.longitude ?? null,
+      latitude: cf.latitude ?? null,
+      postalCode: cf.postalCode ?? null,
+    })
+  }
+
+  let data
+  try {
+    const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`)
+    if (!res.ok) {
+      return c.json({ error: "Upstream lookup failed" }, 502)
+    }
+    data = await res.json()
+  } catch {
+    return c.json({ error: "Upstream lookup failed" }, 502)
+  }
+
+  if (!data.success) {
+    return c.json({ error: data.message ?? "Invalid IP" }, 400)
+  }
+
+  return c.json(data)
 })
 
 export default app
