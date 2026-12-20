@@ -1,0 +1,22 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ippin",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-16",
+	"observability": {
+		"enabled": true
+	},
+	"upload_source_maps": true,
+	"ratelimits": [{
+		"name": "my_ratelimit_ippin",
+		"namespace_id": "1001",
+		"simple": {
+			"limit": 30,
+			"period": 60
+		}
+	}]
+}
